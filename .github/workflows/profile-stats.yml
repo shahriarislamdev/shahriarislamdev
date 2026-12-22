@@ -3,7 +3,7 @@ name: Update profile statistics
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 0 * * *"
+    - cron: "17 0 */3 * *"
   push:
     paths:
       - .github/workflows/profile-stats.yml
@@ -26,7 +26,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
 
-      - name: Generate private repository and commit counts
+      - name: Generate repository and commit totals
         env:
           PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
         shell: bash
@@ -95,27 +95,29 @@ jobs:
                   raise StatsError("PROFILE_STATS_TOKEN must belong to the shahriarislamdev account.")
               scopes = {scope.strip() for scope in scope_header.split(",")}
               if "repo" not in scopes or not scopes.intersection({"read:user", "user"}):
-                  raise StatsError("Use a classic PAT with both repo and read:user scopes for private statistics.")
-              private_repos = require_count(user.get("owned_private_repos"), "owned private repositories")
+                  raise StatsError("Use a classic PAT with both repo and read:user scopes for repository statistics.")
+              owned_private = require_count(user.get("owned_private_repos"), "repositories")
+              public_repos = require_count(user.get("public_repos"), "repositories")
+              total_repos = public_repos + owned_private
               query = urlencode({"q": "author:" + USERNAME, "per_page": 1})
               commits, _ = fetch("/search/commits?" + query, token)
               if not isinstance(commits, dict) or commits.get("incomplete_results") is not False:
                   raise StatsError("GitHub returned an incomplete commit search. The previous card was preserved; retry later.")
               total_commits = require_count(commits.get("total_count"), "commits")
-              return private_repos, total_commits
+              return total_repos, total_commits
           
           
-          def render_card(private_repos=None, total_commits=None, updated=None):
-              if (private_repos is None) != (total_commits is None):
+          def render_card(total_repos=None, total_commits=None, updated=None):
+              if (total_repos is None) != (total_commits is None):
                   raise StatsError("Both statistics are required before publishing the card.")
-              if private_repos is None:
+              if total_repos is None:
                   repo_text = commit_text = "—"
                   note = "Awaiting first update"
               else:
-                  repo_text = f"{require_count(private_repos, 'repositories'):,}"
+                  repo_text = f"{require_count(total_repos, 'repositories'):,}"
                   commit_text = f"{require_count(total_commits, 'commits'):,}"
                   note = "Updated " + (updated or datetime.now(ZoneInfo("Asia/Dhaka")).strftime("%d %b %Y, %H:%M BDT"))
-              description = escape(f"Owned private repositories: {repo_text}. Total commits on default branches: {commit_text}.")
+              description = escape(f"Total repositories: {repo_text}. Total commits on default branches: {commit_text}.")
               return f'''<svg xmlns="http://www.w3.org/2000/svg" width="500" height="190" viewBox="0 0 500 190" role="img" aria-labelledby="title description">
             <title id="title">Shahriar Islam — GitHub activity</title>
             <desc id="description">{description}</desc>
@@ -125,14 +127,14 @@ jobs:
               <g transform="translate(29 58)" fill="none" stroke="#79ff97" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 1h11a2 2 0 0 1 2 2v14H4a2 2 0 0 1-2-2V1z M2 13h13 M6 4v5 M6 15v4l2-1 2 1v-4"/>
               </g>
-              <text x="59" y="74" fill="#9f9f9f" font-size="14" font-weight="600">Private Repositories</text>
+              <text x="59" y="74" fill="#9f9f9f" font-size="14" font-weight="600">Total Repositories</text>
               <text x="470" y="74" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">{repo_text}</text>
               <g transform="translate(29 96)" fill="none" stroke="#79ff97" stroke-width="1.7" stroke-linecap="round">
                 <path d="M0 9h5m8 0h5"/><circle cx="9" cy="9" r="4"/>
               </g>
               <text x="59" y="111" fill="#9f9f9f" font-size="14" font-weight="600">Total Commits</text>
               <text x="470" y="111" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">{commit_text}</text>
-              <text x="28" y="149" fill="#8b949e" font-size="11">Owned private repos · Public + private commits on default branches</text>
+              <text x="28" y="149" fill="#8b949e" font-size="11">Commit totals reflect default branches</text>
               <text x="28" y="171" fill="#8b949e" font-size="11">{escape(note)}</text>
             </g>
           </svg>
@@ -140,8 +142,8 @@ jobs:
           
           
           def main():
-              private_repos, commits = collect_counts(os.environ.get("PROFILE_STATS_TOKEN", ""))
-              card = render_card(private_repos, commits)
+              total_repos, commits = collect_counts(os.environ.get("PROFILE_STATS_TOKEN", ""))
+              card = render_card(total_repos, commits)
               destination = Path("profile/stats.svg")
               destination.parent.mkdir(parents=True, exist_ok=True)
               temporary = destination.with_suffix(".svg.tmp")
@@ -166,13 +168,15 @@ jobs:
 
           readme = Path("README.md")
           text = readme.read_text(encoding="utf-8")
+          text = text.replace("Most of my work is in private repositories.\n\n", "")
+          text = text.replace("B.Sc. in Civil Engineering, **IUBAT**. ", "")
           start = "<!-- profile-stats:start -->"
           end = "<!-- profile-stats:end -->"
           if text.count(start) != 1 or text.count(end) != 1:
               raise SystemExit("README must contain exactly one pair of profile stats markers.")
           before, remainder = text.split(start, 1)
           _, after = remainder.split(end, 1)
-          card = "[![Shahriar Islam's private repository and commit counts](./profile/stats.svg)](https://github.com/shahriarislamdev)"
+          card = "[![Shahriar Islam's repository and commit totals](./profile/stats.svg)](https://github.com/shahriarislamdev)"
           readme.write_text(before + start + "\n" + card + "\n" + end + after, encoding="utf-8")
           PY
 
