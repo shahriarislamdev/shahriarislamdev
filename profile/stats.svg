@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="190" viewBox="0 0 500 190" role="img" aria-labelledby="title description">
   <title id="title">Shahriar Islam — GitHub activity</title>
-  <desc id="description">Owned private repositories: 15. Total commits on default branches: 932.</desc>
+  <desc id="description">Total repositories: 18. Total commits on default branches: 933.</desc>
   <rect x="0.5" y="0.5" width="499" height="189" rx="8" fill="#151515" stroke="#30363d"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <text x="28" y="35" fill="#ffffff" font-size="19" font-weight="600">GitHub Activity</text>
     <g transform="translate(29 58)" fill="none" stroke="#79ff97" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M2 1h11a2 2 0 0 1 2 2v14H4a2 2 0 0 1-2-2V1z M2 13h13 M6 4v5 M6 15v4l2-1 2 1v-4"/>
     </g>
-    <text x="59" y="74" fill="#9f9f9f" font-size="14" font-weight="600">Private Repositories</text>
-    <text x="470" y="74" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">15</text>
+    <text x="59" y="74" fill="#9f9f9f" font-size="14" font-weight="600">Total Repositories</text>
+    <text x="470" y="74" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">18</text>
     <g transform="translate(29 96)" fill="none" stroke="#79ff97" stroke-width="1.7" stroke-linecap="round">
       <path d="M0 9h5m8 0h5"/><circle cx="9" cy="9" r="4"/>
     </g>
     <text x="59" y="111" fill="#9f9f9f" font-size="14" font-weight="600">Total Commits</text>
-    <text x="470" y="111" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">932</text>
-    <text x="28" y="149" fill="#8b949e" font-size="11">Owned private repos · Public + private commits on default branches</text>
-    <text x="28" y="171" fill="#8b949e" font-size="11">Updated 23 Dec 2026, 00:57 BDT</text>
+    <text x="470" y="111" fill="#ffffff" font-size="16" font-weight="600" text-anchor="end">933</text>
+    <text x="28" y="149" fill="#8b949e" font-size="11">Commit totals reflect default branches</text>
+    <text x="28" y="171" fill="#8b949e" font-size="11">Updated 23 Dec 2026, 01:06 BDT</text>
   </g>
 </svg>

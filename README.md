@@ -43,14 +43,12 @@ Our product **[Nodecel](https://contextser.com/products/)** is a deployment plat
 
 ## Background
 
-B.Sc. in Civil Engineering, **IUBAT**. My infrastructure work began in hosting and grew into systems architecture and technology leadership.
+My infrastructure work began in hosting and grew into systems architecture and technology leadership.
 
 ## GitHub activity
 
-Most of my work is in private repositories.
-
 <!-- profile-stats:start -->
-[![Shahriar Islam's private repository and commit counts](./profile/stats.svg)](https://github.com/shahriarislamdev)
+[![Shahriar Islam's repository and commit totals](./profile/stats.svg)](https://github.com/shahriarislamdev)
 <!-- profile-stats:end -->
 
 ## Get in touch
