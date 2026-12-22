@@ -57,5 +57,3 @@ For infrastructure consulting, cloud migrations, or AI product partnerships:
 
 [![Email](https://img.shields.io/badge/EMAIL-0B6BCB?style=for-the-badge)](mailto:hi@shahriarislam.com)
 [![Contextser](https://img.shields.io/badge/CONTEXTSER-0077B5?style=for-the-badge)](https://contextser.com/)
-
-[hi@shahriarislam.com](mailto:hi@shahriarislam.com)
