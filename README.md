@@ -70,5 +70,5 @@ My infrastructure work began in hosting and grew into systems architecture and t
 For infrastructure consulting, cloud migrations, or AI product partnerships:
 
 [![Email](https://img.shields.io/badge/EMAIL-0B6BCB?style=for-the-badge)](mailto:hi@shahriarislam.com)
-[![Contextser](https://img.shields.io/badge/CONTEXTSER-0077B5?style=for-the-badge)](https://contextser.com/)
-[![Context Faber](https://img.shields.io/badge/CONTEXT%20FABER-0B6BCB?style=for-the-badge)](https://contextfaber.com/)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge)](https://www.linkedin.com/in/shahriarinfra/)
+[![Facebook](https://img.shields.io/badge/FACEBOOK-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/shahriarislam24/)
