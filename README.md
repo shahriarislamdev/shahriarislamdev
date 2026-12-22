@@ -48,7 +48,7 @@ B.Sc. in Civil Engineering, **IUBAT**. My infrastructure work began in hosting a
 ## GitHub activity
 
 <!-- profile-stats:start -->
-[![Shahriar Islam's GitHub activity](./profile/stats.svg)](https://github.com/shahriarislamdev)
+[![Shahriar Islam's private repository and commit counts](./profile/stats.svg)](https://github.com/shahriarislamdev)
 <!-- profile-stats:end -->
 
 ## Get in touch
